@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFEBridge AI | Disaster Management Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Interactive map -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span>🌉</span>
+            <div>
+                <h2>LIFEBridge <span>AI</span></h2>
+                <small>Disaster Response System</small>
+            </div>
+        </div>
+
+        <nav>
+            <p class="nav-heading">MAIN MENU</p>
+            <a href="#overview" class="active">▦ Dashboard</a>
+            <a href="#map-section">📍 Live Map</a>
+            <a href="#incidents">⚠ Emergencies</a>
+            <a href="#districts">🏔 Districts</a>
+            <a href="#government">🏛 Government Response</a>
+
+            <p class="nav-heading">ASSISTANCE</p>
+            <a href="#safety">🛡 Safety Guide</a>
+            <a href="#report">📝 Report Emergency</a>
+            <a href="#contacts">📞 Emergency Contacts</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-box">
+                <p>Need immediate help?</p>
+                <h3>Emergency 112</h3>
+                <a href="tel:112" class="call-button">📞 Call Now</a>
+            </div>
+            <small>Powered by LIFEBridge AI</small>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <h2>Disaster Management Dashboard</h2>
+                <p>Uttarakhand • Crisis Monitoring & Emergency Assistance</p>
+            </div>
+
+            <div class="top-actions">
+                <span class="demo-label">DEMO DATA</span>
+                <button id="languageBtn">English / हिन्दी</button>
+            </div>
+            <select id="languageSelect">
+    <option value="English">English</option>
+    <option value="Hindi">हिन्दी</option>
+</select>
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">UTTARAKHAND EMERGENCY MONITORING</p>
+                    <h1>Situation Overview</h1>
+                    <p>Monitor incidents, understand risks and connect people to help.</p>
+                </div>
+                <a href="#report" class="primary-button">+ Report an Emergency</a>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card critical-stat">
+                    <p>Critical Issues</p>
+                    <h2 id="criticalCount">0</h2>
+                    <span>Immediate attention</span>
+                </div>
+
+                <div class="stat-card high-stat">
+                    <p>High-Level Issues</p>
+                    <h2 id="highCount">0</h2>
+                    <span>Urgent response needed</span>
+                </div>
+
+                <div class="stat-card medium-stat">
+                    <p>Medium-Level Issues</p>
+                    <h2 id="mediumCount">0</h2>
+                    <span>Needs attention</span>
+                </div>
+
+                <div class="stat-card low-stat">
+                    <p>Low-Level Issues</p>
+                    <h2 id="lowCount">0</h2>
+                    <span>Continue monitoring</span>
+                </div>
+
+                <div class="stat-card district-stat">
+                    <p>Districts</p>
+                    <h2>13</h2>
+                    <span>Uttarakhand</span>
+                </div>
+            </div>
+            <p class="data-notice">
+                Demonstration dashboard: incident counts and map markers are
+                not live government data.
+            </p>
+        </section>
+
+
+        <!-- MAP AND INCIDENTS -->
+        <section class="dashboard-grid" id="map-section">
+
+            <div class="panel map-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Uttarakhand Incident Map</h2>
+                        <p>Explore district locations and reported incidents</p>
+                    </div>
+                    <span class="demo-label">DEMO</span>
+                </div>
+
+                <div class="map-legend">
+                    <span>🔴 Critical</span>
+                    <span>🟠 High</span>
+                    <span>🟡 Medium</span>
+                    <span>🟢 Low / Normal</span>
+                </div>
+
+                <div id="uttarakhandMap">
+                    Map loading...
+                </div>
+            </div>
+
+
+            <div class="panel" id="incidents">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Incident Overview</h2>
+                        <p>Reported problems and severity</p>
+                    </div>
+                    <span>⚠</span>
+                </div>
+
+                <div id="alertsGrid">
+                    <p>No verified incidents connected yet.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- DISTRICTS -->
+        <section class="panel" id="districts">
+            <div class="panel-heading">
+                <div>
+                    <h2>District Monitoring</h2>
+                    <p>Explore all 13 districts of Uttarakhand</p>
+                </div>
+                <input type="text" id="districtSearch"
+                       placeholder="Search district...">
+            </div>
+
+            <div id="districtGrid" class="district-grid"></div>
+        </section>
+
+
+        <!-- GOVERNMENT RESPONSE -->
+        <section class="panel" id="government">
+            <div class="panel-heading">
+                <div>
+                    <h2>Government Response Tracker</h2>
+                    <p>Track investigation and response progress</p>
+                </div>
+            </div>
+
+            <div class="response-status">
+                <span>🔎 Under Investigation</span>
+                <span>🚑 Action in Progress</span>
+                <span>✓ Resolved</span>
+            </div>
+
+            <div id="responseGrid"></div>
+            <p class="data-notice">
+                Government response updates will be displayed only when
+                connected to verified sources.
+            </p>
+        </section>
+
+
+        <!-- REPORT EMERGENCY -->
+        <section class="panel report-panel" id="report">
+            <div>
+                <p class="eyebrow">HELP YOUR COMMUNITY</p>
+                <h2>Report an Emergency</h2>
+                <p>Share information about a flood, landslide, fire,
+                   road blockage or another emergency.</p>
+            </div>
+
+            <form id="reportForm">
+                <label>District</label>
+                <select id="reportDistrict" required>
+                    <option value="">Select district</option>
+                    <option>Almora</option>
+                    <option>Bageshwar</option>
+                    <option>Chamoli</option>
+                    <option>Champawat</option>
+                    <option>Dehradun</option>
+                    <option>Haridwar</option>
+                    <option>Nainital</option>
+                    <option>Pauri Garhwal</option>
+                    <option>Pithoragarh</option>
+                    <option>Rudraprayag</option>
+                    <option>Tehri Garhwal</option>
+                    <option>Udham Singh Nagar</option>
+                    <option>Uttarkashi</option>
+                </select>
+
+                <label>Type of problem</label>
+                <select id="reportType" required>
+                    <option value="">Select problem</option>
+                    <option>Flood</option>
+                    <option>Landslide</option>
+                    <option>Forest Fire</option>
+                    <option>Earthquake</option>
+                    <option>Road Blockage</option>
+                    <option>Heavy Rainfall</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Describe the situation</label>
+                <textarea id="reportDescription"
+                          placeholder="Explain what happened and where..."
+                          required></textarea>
+
+                <label>Upload an image (optional)</label>
+                <input type="file" id="reportImage" accept="image/*">
+                <button type="button" id="analyzeImageBtn" class="primary-button">
+                    🔍 Analyse Emergency Image with AI
+                </button>
+                <label>Upload a voice recording (optional)</label>
+                <input type="file" id="reportVoice" accept="audio/*">
+
+                <button type="submit" class="primary-button">
+                    Submit Emergency Report
+                </button>
+            </form>
+            <div id="aiAnalysis" class="ai-analysis" style="display: none;">
+    <h3>🤖 LIFEBridge AI Analysis</h3>
+
+    <div id="aiLoading" style="display: none;">
+        Analysing your emergency... Please wait.
+    </div>
+
+    <div id="aiResult"></div>
+
+    <p class="ai-disclaimer">
+        AI-generated preliminary guidance. This report is unverified
+        and does not replace official emergency assistance.
+    </p>
+</div>
+        </section>
+
+
+        <!-- SAFETY GUIDE -->
+        <section class="panel" id="safety">
+            <div class="panel-heading">
+                <div>
+                    <h2>Emergency Safety Guide</h2>
+                    <p>Basic precautions during natural disasters</p>
+                </div>
+            </div>
+
+            <div class="safety-grid">
+                <div class="safety-card">🌊 <h3>Floods</h3>
+                    <p>Move to higher ground. Avoid walking or driving
+                       through floodwater.</p></div>
+
+                <div class="safety-card">⛰ <h3>Landslides</h3>
+                    <p>Move away from unstable slopes and follow
+                       evacuation instructions.</p></div>
+
+                <div class="safety-card">🔥 <h3>Forest Fires</h3>
+                    <p>Move away from smoke and fire. Contact emergency
+                       services.</p></div>
+
+                <div class="safety-card">🏚 <h3>Earthquakes</h3>
+                    <p>Drop, cover and hold on. Stay away from damaged
+                       buildings.</p></div>
+            </div>
+        </section>
+
+
+        <!-- EMERGENCY CONTACTS -->
+        <section class="panel" id="contacts">
+            <div class="panel-heading">
+                <div>
+                    <h2>Emergency Help & Contact Numbers</h2>
+                    <p>Connect directly with emergency services</p>
+                </div>
+                <span class="demo-label">OFFICIAL CONTACTS</span>
+            </div>
+
+            <div class="emergency-banner">
+                <div>
+                    <h2>Facing an emergency?</h2>
+                    <p>Call India's unified emergency response number.</p>
+                </div>
+                <a href="tel:112" class="big-call-button">
+                    📞 CALL 112
+                </a>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-card">
+                    <span>🚑</span>
+                    <h3>Ambulance</h3>
+                    <p>Medical emergencies</p>
+                    <strong>108</strong>
+                    <a href="tel:108">📞 Call Now</a>
+                </div>
+
+                <div class="contact-card">
+                    <span>🚒</span>
+                    <h3>Fire Service</h3>
+                    <p>Fire and rescue</p>
+                    <strong>101</strong>
+                    <a href="tel:101">📞 Call Now</a>
+                </div>
+
+                <div class="contact-card">
+                    <span>🏔️</span>
+                    <h3>State Disaster Control</h3>
+                    <p>Uttarakhand SEOC</p>
+                    <strong>1070</strong>
+                    <a href="tel:1070">📞 Call Now</a>
+                </div>
+
+                <div class="contact-card">
+                    <span>📍</span>
+                    <h3>District Disaster Control</h3>
+                    <p>District emergency centres</p>
+                    <strong>1077</strong>
+                    <a href="tel:1077">📞 Call Now</a>
+                </div>
+
+                <div class="contact-card">
+                    <span>👮</span>
+                    <h3>Police</h3>
+                    <p>Police assistance</p>
+                    <strong>100</strong>
+                    <a href="tel:100">📞 Call Now</a>
+                </div>
+
+                <div class="contact-card">
+                    <span>👩</span>
+                    <h3>Women Helpline</h3>
+                    <p>Women in distress</p>
+                    <strong>1091</strong>
+                    <a href="tel:1091">📞 Call Now</a>
+                </div>
+
+                <div class="contact-card">
+                    <span>🧒</span>
+                    <h3>Child Helpline</h3>
+                    <p>Child protection assistance</p>
+                    <strong>1098</strong>
+                    <a href="tel:1098">📞 Call Now</a>
+                </div>
+
+                <div class="contact-card">
+                    <span>💻</span>
+                    <h3>Cyber Crime</h3>
+                    <p>Report cybercrime and fraud</p>
+                    <strong>1930</strong>
+                    <a href="tel:1930">📞 Call Now</a>
+                </div>
+
+                <div class="contact-card">
+                    <span>🧳</span>
+                    <h3>Tourist Helpline</h3>
+                    <p>Tourist assistance</p>
+                    <strong>1363</strong>
+                    <a href="tel:1363">📞 Call Now</a>
+                </div>
+
+            </div>
+
+            <div class="official-contact">
+                <h3>Uttarakhand State Emergency Operation Centre</h3>
+                <p>Additional landline contacts</p>
+                <p>0135-2710334 | 0135-2710335</p>
+                <a href="tel:+911352710334">📞 Call 0135-2710334</a>
+                <a href="tel:+911352710335">📞 Call 0135-2710335</a>
+                <p><small>Source:
+                    <a href="https://usdma.uk.gov.in/" target="_blank">
+                        Uttarakhand State Disaster Management Authority
+                    </a>
+                </small></p>
+            </div>
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <h3>LIFEBridge AI</h3>
+            <p>From Crisis to Action — Connecting People to Help.</p>
+            <small>Demonstration prototype. Always follow official
+                   emergency instructions.</small>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
