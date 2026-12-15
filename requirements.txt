@@ -1,3 +1,6 @@
-flask
+Flask
+flask-cors
 python-dotenv
 requests
+google-genai
+gunicorn
