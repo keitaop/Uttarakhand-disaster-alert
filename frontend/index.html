@@ -12,8 +12,13 @@
           href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            defer></script>
-    <script src="script.js" defer></script>
+        defer></script>
+
+<!-- Analytics Charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"
+        defer></script>
+
+<script src="script.js" defer></script>
 </head>
 
 <body>
@@ -41,6 +46,7 @@
             <p class="nav-heading">ASSISTANCE</p>
             <a href="#safety">🛡 Safety Guide</a>
             <a href="#report">📝 Report Emergency</a>
+            <a href="#track-report">🔎 Track My Report</a>
             <a href="#contacts">📞 Emergency Contacts</a>
         </nav>
 
@@ -124,6 +130,76 @@
             </p>
         </section>
 
+        <!-- ANALYTICS DASHBOARD -->
+<section class="analytics-section" id="analytics">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Incident Analytics</h2>
+            <p>Understand reported emergencies across Uttarakhand</p>
+        </div>
+        <span class="demo-label">LIVE DATABASE DATA</span>
+    </div>
+
+    <!-- ANALYTICS SUMMARY -->
+    <div class="analytics-stats">
+
+        <div class="analytics-card">
+            <p>Total Community Reports</p>
+            <h2 id="totalReports">0</h2>
+            <span>All submitted reports</span>
+        </div>
+
+        <div class="analytics-card">
+            <p>Districts Reporting</p>
+            <h2 id="reportingDistricts">0</h2>
+            <span>Districts with reports</span>
+        </div>
+
+        <div class="analytics-card">
+            <p>Critical Reports</p>
+            <h2 id="analyticsCritical">0</h2>
+            <span>Reported as critical</span>
+        </div>
+
+    </div>
+
+    <!-- ANALYTICS CHARTS -->
+    <div class="analytics-grid">
+
+        <div class="panel chart-panel">
+            <h3>Severity Distribution</h3>
+            <p>Reports grouped by reported severity</p>
+            <div class="chart-container">
+                <canvas id="severityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel chart-panel">
+            <h3>Incident Type Analysis</h3>
+            <p>Reports grouped by emergency type</p>
+            <div class="chart-container">
+                <canvas id="incidentTypeChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel chart-panel district-chart-panel">
+            <h3>District-wise Reports</h3>
+            <p>Top districts by number of submitted reports</p>
+            <div class="chart-container">
+                <canvas id="districtChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="data-notice">
+        Analytics are based on community-submitted reports.
+        They do not represent independently verified emergencies
+        or official government statistics.
+    </p>
+
+</section>
 
         <!-- MAP AND INCIDENTS -->
         <section class="dashboard-grid" id="map-section">
@@ -159,9 +235,57 @@
                     <span>⚠</span>
                 </div>
 
-                <div id="alertsGrid">
-                    <p>No verified incidents connected yet.</p>
-                </div>
+                <!-- INCIDENT FILTERS -->
+                <div class="incident-filters">
+                    <select id="sortIncidents">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="severity">Highest Severity</option>
+                    </select>
+                    <select id="filterDistrict">
+                         <option value="">All Districts</option>
+                     </select>
+
+    <select id="filterSeverity">
+        <option value="">All Severities</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+    </select>
+
+    <select id="filterStatus">
+        <option value="">All Statuses</option>
+        <option value="Reported">Reported</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Verified">Verified</option>
+    </select>
+
+</div>
+
+<div id="alertsGrid">
+    <p>No verified incidents connected yet.</p>
+</div>
+<!-- INCIDENT DETAILS MODAL -->
+<div id="incidentModal" class="incident-modal">
+
+    <div class="incident-modal-content">
+
+        <div class="incident-modal-header">
+            <h2>Incident Details</h2>
+
+            <button id="closeIncidentModal" class="modal-close">
+                &times;
+            </button>
+        </div>
+
+        <div id="incidentDetails">
+            <!-- Details will be inserted here -->
+        </div>
+
+    </div>
+
+</div>
             </div>
 
         </section>
@@ -245,6 +369,15 @@
                     <option>Other</option>
                 </select>
 
+                <label>Severity Level</label>
+<select id="reportSeverity" required>
+    <option value="">Select severity</option>
+    <option value="Critical">Critical</option>
+    <option value="High">High</option>
+    <option value="Medium">Medium</option>
+    <option value="Low">Low</option>
+</select>
+
                 <label>Describe the situation</label>
                 <textarea id="reportDescription"
                           placeholder="Explain what happened and where..."
@@ -307,6 +440,35 @@
             </div>
         </section>
 
+<!-- TRACK YOUR REPORT -->
+<section class="panel" id="track-report">
+
+    <div class="panel-heading">
+        <div>
+            <h2>🔎 Track Your Emergency Report</h2>
+            <p>Check the latest status of your submitted report.</p>
+        </div>
+    </div>
+
+    <div class="tracking-form">
+
+        <label for="trackingIdInput">Enter Your Tracking ID</label>
+
+        <input
+            type="text"
+            id="trackingIdInput"
+            placeholder="Example: LB-A1B2C3D4E5F6"
+        >
+
+        <button type="button" id="trackReportBtn" class="primary-button">
+            Track Report
+        </button>
+
+    </div>
+
+    <div id="trackingResult" style="display: none;"></div>
+
+</section>
 
         <!-- EMERGENCY CONTACTS -->
         <section class="panel" id="contacts">

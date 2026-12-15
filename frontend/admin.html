@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LIFEBridge AI | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div id="loginSection">
+
+        <h1>LIFEBridge AI</h1>
+        <h2>Administrator Login</h2>
+
+        <form id="loginForm">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Admin Username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+    </div>
+
+
+    <div id="dashboardSection" style="display:none;">
+
+        <header>
+            <h1>LIFEBridge AI</h1>
+
+            <div>
+                <span id="adminName"></span>
+                <button id="logoutButton">Logout</button>
+            </div>
+        </header>
+
+        <h2>Admin Dashboard</h2>
+
+        <section id="statistics">
+
+            <div class="stat-card">
+                <h3>Total Reports</h3>
+                <p id="totalReports">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p id="pendingReports">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Verified</h3>
+                <p id="verifiedReports">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Rejected</h3>
+                <p id="rejectedReports">0</p>
+            </div>
+
+        </section>
+
+
+        <section>
+
+            <h2>Emergency Reports</h2>
+
+<!-- REPORT SEARCH AND FILTERS -->
+
+<div class="report-controls">
+
+    <input
+        type="text"
+        id="searchReports"
+        placeholder="Search by district, incident type or description..."
+    >
+
+    <select id="severityFilter">
+        <option value="">All Severities</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+    </select>
+
+    <select id="statusFilter">
+        <option value="">All Statuses</option>
+        <option value="Reported">Reported</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Verified">Verified</option>
+        <option value="Rejected">Rejected</option>
+    </select>
+
+    <select id="sortReports">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+    </select>
+
+</div>
+
+<div id="incidentList">
+    Loading reports...
+</div>
+
+        </section>
+
+
+        <section>
+
+            <!-- ======================================
+     INCIDENT DETAILS MODAL
+====================================== -->
+
+<div id="incidentModal" class="modal" style="display:none;">
+
+    <div class="modal-content">
+
+        <button id="closeIncidentModal">✖ Close</button>
+
+        <h2>Incident Details</h2>
+
+        <div id="incidentDetails">
+            Loading incident details...
+        </div>
+
+        <hr>
+
+        <h3>Review Activity Timeline</h3>
+
+        <div id="incidentTimeline">
+            Loading activity...
+        </div>
+
+    </div>
+
+</div>
+            <h2>Create Reviewer Account</h2>
+
+            <form id="reviewerForm">
+
+                <input
+                    type="text"
+                    id="reviewerUsername"
+                    placeholder="Reviewer Username"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="reviewerPassword"
+                    placeholder="Reviewer Password (12+ characters)"
+                    required
+                >
+
+                <button type="submit">Create Reviewer</button>
+
+            </form>
+
+            <p id="reviewerMessage"></p>
+
+        </section>
+
+        <section>
+
+            <h2>Existing Reviewers</h2>
+
+            <div id="reviewerList">
+                Loading reviewers...
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
