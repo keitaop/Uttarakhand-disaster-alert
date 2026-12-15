@@ -2,7 +2,7 @@
 // LIFEBridge AI - REVIEWER DASHBOARD
 // ======================================
 
-const API = "http://127.0.0.1:5000";
+const API = "https://lifebridge-ai-api-e22a.onrender.com";
 let assignedIncidents = [];
 
 const loginSection = document.getElementById("loginSection");

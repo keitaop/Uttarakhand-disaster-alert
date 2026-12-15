@@ -31,7 +31,7 @@ async function loadIncidents() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/api/incidents"
+            "https://lifebridge-ai-api-e22a.onrender.com/api/incidents"
         );
 
         if (!response.ok) {
@@ -50,7 +50,7 @@ async function loadIncidents() {
     createdAt: item.created_at,
     imageFilename: item.image_filename,
     imageUrl: item.image_filename
-        ? `http://127.0.0.1:5000/api/uploads/${encodeURIComponent(item.image_filename)}`
+        ? `https://lifebridge-ai-api-e22a.onrender.com/api/uploads/${encodeURIComponent(item.image_filename)}`
         : null
 }));
 
@@ -803,7 +803,7 @@ reportForm.addEventListener("submit", async event => {
         }
 
 let saveResponse = await fetch(
-    "http://127.0.0.1:5000/api/incidents",
+    "https://lifebridge-ai-api-e22a.onrender.com/api/incidents",
     {
         method: "POST",
         body: formData
@@ -840,7 +840,7 @@ if (saveResponse.status === 409 && saved.duplicate) {
     formData.set("confirm_duplicate", "true");
 
     saveResponse = await fetch(
-        "http://127.0.0.1:5000/api/incidents",
+        "https://lifebridge-ai-api-e22a.onrender.com/api/incidents",
         {
             method: "POST",
             body: formData
@@ -874,7 +874,7 @@ if (!saveResponse.ok) {
             imageFilename: saved.image_filename,
 
             imageUrl: saved.image_filename
-                ? `http://127.0.0.1:5000/api/uploads/${encodeURIComponent(saved.image_filename)}`
+                ? `https://lifebridge-ai-api-e22a.onrender.com/api/uploads/${encodeURIComponent(saved.image_filename)}`
                 : null
         });
 
@@ -908,7 +908,7 @@ if (!saveResponse.ok) {
         try {
 
             const analysisResponse = await fetch(
-                "http://127.0.0.1:5000/api/analyze",
+                "https://lifebridge-ai-api-e22a.onrender.com/api/analyze",
                 {
                     method: "POST",
 
@@ -1105,7 +1105,7 @@ analyzeImageBtn.addEventListener("click", async () => {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/api/analyze-image",
+            "https://lifebridge-ai-api-e22a.onrender.com/api/analyze-image",
             {
                 method: "POST",
                 body: formData
@@ -1282,7 +1282,7 @@ async function trackEmergencyReport() {
     try {
 
         const response = await fetch(
-            `http://127.0.0.1:5000/api/track/${encodeURIComponent(trackingId)}`
+            `https://lifebridge-ai-api-e22a.onrender.com/api/track/${encodeURIComponent(trackingId)}`
         );
 
         const data = await response.json();
